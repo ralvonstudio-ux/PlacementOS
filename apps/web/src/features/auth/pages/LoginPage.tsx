@@ -73,6 +73,9 @@ export const LoginPage = () => {
         <h2 className="font-display text-2xl font-bold text-gray-900 sm:text-3xl">Welcome back</h2>
         <p className="mt-1.5 text-sm text-gray-500">Sign in to your placement cell account.</p>
       </div>
+      {(location.state as { notice?: string } | null)?.notice && (
+        <p className="mb-4 rounded-xl border border-green-100 bg-green-50 px-4 py-3 text-sm font-medium text-green-700">{(location.state as { notice?: string }).notice}</p>
+      )}
 
       <form onSubmit={handlePasswordSubmit} noValidate className="space-y-4">
         <div>

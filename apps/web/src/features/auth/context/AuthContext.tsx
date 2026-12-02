@@ -7,7 +7,8 @@ export interface AuthContextValue {
   isAuthenticated: boolean;
   /** Accepts either an email or an admin-issued username. */
   login: (identifier: string, password: string) => Promise<AuthUser>;
-  logout: () => Promise<void>;
+  /** `notice` is shown on the sign-in page afterwards (e.g. "Password updated"). */
+  logout: (notice?: string) => Promise<void>;
   /** Re-fetches /auth/me. */
   refreshUser: () => Promise<void>;
 }

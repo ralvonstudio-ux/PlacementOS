@@ -219,6 +219,7 @@ export const candidateService = {
           email,
           username,
           passwordHash: await bcrypt.hash(password, SALT_ROUNDS),
+          mustResetPassword: true,
           role: 'candidate',
           instituteId: ctx.instituteId,
           createdBy: ctx.userId,
@@ -251,7 +252,7 @@ export const candidateService = {
 
     const password = generatePassword();
     // updatePassword also bumps tokenVersion, which ends every session signed in with the old one.
-    await userRepository.updatePassword(String(user._id), await bcrypt.hash(password, SALT_ROUNDS));
+    await userRepository.updatePassword(String(user._id), await bcrypt.hash(password, SALT_ROUNDS), true);
     const issued: IssuedCredential = {
       candidateId: id,
       fullName: candidate.fullName,

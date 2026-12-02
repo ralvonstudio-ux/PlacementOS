@@ -58,15 +58,15 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     setUser(data);
   }, []);
 
-  const logout = useCallback(async (): Promise<void> => {
-    await authApi.logout();
+  const logout = useCallback(async (notice?: string): Promise<void> => {
+    await authApi.logout().catch(() => {});
     sessionStorage.removeItem('accessToken');
     sessionStorage.removeItem('refreshToken');
     sessionStorage.removeItem('sessionId');
     resetAuthRefreshState();
     queryClient.clear();
     setUser(null);
-    navigate('/login', { replace: true });
+    navigate('/login', { replace: true, state: notice ? { notice } : undefined });
   }, [navigate]);
 
   return (

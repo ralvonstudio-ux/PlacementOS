@@ -2,7 +2,7 @@ import { useState, type FormEvent, type ReactNode } from 'react';
 import { X, Plus, Trash2, ArrowUp, ArrowDown, Loader2 } from 'lucide-react';
 import { useCreateDrive, useUpdateDrive } from '../hooks/usePlacementDrives';
 import { JOB_TYPE_LABEL, ROUND_TYPE_LABEL } from './driveUi';
-import type { CreatePlacementDrivePayload, DriveJobType, DriveRoundType, PlacementDrive } from '@placementos/types';
+import type { CreatePlacementDrivePayload, DriveJobType, DriveRoundType, PlacementDrive, UpdatePlacementDrivePayload } from '@placementos/types';
 
 const inputCls = 'w-full h-10 px-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:border-violet-500';
 
@@ -17,7 +17,8 @@ const fromLocalInput = (v: string) => (v ? new Date(v).toISOString() : undefined
 const splitList = (v: string) => v.split(',').map((s) => s.trim()).filter(Boolean);
 const optionalNumber = (v: string) => (v.trim() === '' ? undefined : Number(v));
 
-interface RoundDraft { name: string; type: DriveRoundType; scheduledAt: string }
+/** `from` = the round's position when the editor opened (absent for rounds added now). */
+interface RoundDraft { name: string; type: DriveRoundType; scheduledAt: string; from?: number }
 
 const DEFAULT_ROUNDS: RoundDraft[] = [
   { name: 'Online Assessment', type: 'aptitude', scheduledAt: '' },
@@ -53,7 +54,7 @@ export function DriveEditorModal({ drive, onClose, onSaved }: { drive?: Placemen
   const [placementYears, setPlacementYears] = useState(drive?.eligibility.placementYears.join(', ') ?? '');
   const [excludePlaced, setExcludePlaced] = useState(drive?.eligibility.excludePlaced ?? true);
   const [rounds, setRounds] = useState<RoundDraft[]>(
-    drive ? drive.rounds.map((r) => ({ name: r.name, type: r.type, scheduledAt: toLocalInput(r.scheduledAt) })) : DEFAULT_ROUNDS
+    drive ? drive.rounds.map((r, i) => ({ name: r.name, type: r.type, scheduledAt: toLocalInput(r.scheduledAt), from: i })) : DEFAULT_ROUNDS
   );
   const [error, setError] = useState('');
 
@@ -73,17 +74,20 @@ export function DriveEditorModal({ drive, onClose, onSaved }: { drive?: Placemen
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError('');
-    const payload: CreatePlacementDrivePayload = {
+    // When editing, an emptied optional field is sent as null so the server clears it; a missing
+    // key would leave the old value in place.
+    const blank = <T,>(v: T | undefined): T | null | undefined => (v === undefined && drive ? null : v);
+    const payload: UpdatePlacementDrivePayload = {
       companyName: companyName.trim(),
-      companyWebsite: companyWebsite.trim() || undefined,
+      companyWebsite: blank(companyWebsite.trim() || undefined),
       roleTitle: roleTitle.trim(),
-      description: description.trim() || undefined,
+      description: blank(description.trim() || undefined),
       jobType,
-      ctcLpa: optionalNumber(ctcLpa),
-      stipendPerMonth: optionalNumber(stipend),
-      location: location.trim() || undefined,
-      applicationDeadline: fromLocalInput(deadline),
-      driveDate: driveDate ? new Date(`${driveDate}T00:00:00`).toISOString() : undefined,
+      ctcLpa: blank(optionalNumber(ctcLpa)),
+      stipendPerMonth: blank(optionalNumber(stipend)),
+      location: blank(location.trim() || undefined),
+      applicationDeadline: blank(fromLocalInput(deadline)),
+      driveDate: blank(driveDate ? new Date(`${driveDate}T00:00:00`).toISOString() : undefined),
       eligibility: {
         minCgpa: optionalNumber(minCgpa),
         maxBacklogs: optionalNumber(maxBacklogs),
@@ -92,14 +96,14 @@ export function DriveEditorModal({ drive, onClose, onSaved }: { drive?: Placemen
         placementYears: splitList(placementYears),
         excludePlaced,
       },
-      rounds: rounds.filter((r) => r.name.trim()).map((r) => ({ name: r.name.trim(), type: r.type, scheduledAt: fromLocalInput(r.scheduledAt) })),
+      rounds: rounds.filter((r) => r.name.trim()).map((r) => ({ name: r.name.trim(), type: r.type, scheduledAt: fromLocalInput(r.scheduledAt), from: r.from })),
     };
     try {
       if (drive) {
         await update.mutateAsync({ id: drive._id, payload });
         onSaved?.(drive._id);
       } else {
-        const created = await create.mutateAsync(payload);
+        const created = await create.mutateAsync(payload as CreatePlacementDrivePayload);
         onSaved?.(created._id);
       }
       onClose();
@@ -189,7 +193,7 @@ export function DriveEditorModal({ drive, onClose, onSaved }: { drive?: Placemen
               ))}
               {rounds.length === 0 && <p className="text-xs text-gray-400">No rounds — you can still mark students selected directly.</p>}
             </div>
-            {drive && drive.applicantCount > 0 && <p className="mt-2 text-[11px] text-amber-600">Results already recorded are stored by round position — reordering rounds after recording results will shift them.</p>}
+            {drive && drive.applicantCount > 0 && <p className="mt-2 text-[11px] text-amber-600">Results already recorded stay with their round when you reorder. Removing a round discards the results recorded for it.</p>}
           </section>
         </div>
 

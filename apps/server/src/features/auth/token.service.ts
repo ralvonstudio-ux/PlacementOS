@@ -9,6 +9,8 @@ export interface AccessTokenPayload {
   instituteId: string;
   firstName: string;
   lastName: string;
+  /** Present (true) only while the user still has a temporary password to replace. */
+  mustResetPassword?: boolean;
 }
 
 interface RefreshTokenPayload extends AccessTokenPayload {

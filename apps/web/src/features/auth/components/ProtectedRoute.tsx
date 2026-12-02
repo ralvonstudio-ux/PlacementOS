@@ -1,6 +1,7 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { useAuthContext } from '../context/AuthContext';
+import { SetNewPasswordPage } from '../pages/SetNewPasswordPage';
 import type { UserRole } from '@placementos/types';
 
 interface ProtectedRouteProps {
@@ -22,6 +23,9 @@ export const ProtectedRoute = ({ allowedRoles }: ProtectedRouteProps) => {
   if (!isAuthenticated) {
     return <Navigate to="/login" state={{ from: location.pathname }} replace />;
   }
+
+  // A temporary password (from a slip or email) must be replaced before anything else is usable.
+  if (user?.mustResetPassword) return <SetNewPasswordPage />;
 
   if (allowedRoles && user && !allowedRoles.includes(user.role)) {
     return <Navigate to="/forbidden" replace />;

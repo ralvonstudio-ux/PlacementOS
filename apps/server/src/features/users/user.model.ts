@@ -13,6 +13,8 @@ export interface IUser extends Document {
   role: UserRole;
   status: UserStatus;
   tokenVersion: number;
+  /** Set when staff issue a temporary password; the user must choose their own before doing anything else. */
+  mustResetPassword?: boolean;
   avatarUrl?: string;
   lastLoginAt?: Date;
   instituteId: string;
@@ -39,6 +41,7 @@ const userSchema = new Schema<IUser>(
     },
     status: { type: String, enum: ['active', 'inactive', 'suspended'], default: 'active' },
     tokenVersion: { type: Number, default: 0 },
+    mustResetPassword: { type: Boolean, default: false },
     avatarUrl: { type: String },
     lastLoginAt: { type: Date },
     instituteId: { type: String, required: true, index: true },

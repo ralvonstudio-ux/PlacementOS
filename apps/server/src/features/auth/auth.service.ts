@@ -48,6 +48,7 @@ export const authService = {
       instituteId: user.instituteId,
       firstName: user.firstName,
       lastName: user.lastName,
+      ...(user.mustResetPassword ? { mustResetPassword: true } : {}),
     };
 
     const accessToken = tokenService.generateAccessToken(payload);
@@ -85,6 +86,7 @@ export const authService = {
       instituteId: user.instituteId,
       firstName: user.firstName,
       lastName: user.lastName,
+      ...(user.mustResetPassword ? { mustResetPassword: true } : {}),
     };
 
     return {
@@ -108,6 +110,7 @@ export const authService = {
       instituteId: user.instituteId,
       firstName: user.firstName,
       lastName: user.lastName,
+      ...(user.mustResetPassword ? { mustResetPassword: true } : {}),
       lastLoginAt: user.lastLoginAt,
     };
   },
