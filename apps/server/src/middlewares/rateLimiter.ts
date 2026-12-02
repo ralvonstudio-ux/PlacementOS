@@ -51,15 +51,6 @@ export const authLimiter = rateLimit({
   handler: makeRateLimitHandler('Too many login attempts from this network. Please try again in a few minutes.'),
 });
 
-// Account creation stays tight per IP — nothing legitimate registers in bulk from one network.
-export const registerLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: isDevelopment ? 1000 : 10,
-  standardHeaders: true,
-  legacyHeaders: false,
-  handler: makeRateLimitHandler('Too many sign-up attempts. Please try again in 15 minutes.'),
-});
-
 // Access tokens live 15 minutes, so every signed-in tab refreshes several times an hour — an
 // IP-keyed cap here logged a lab full of students out mid-test. Keyed per login session instead
 // (the session id the client sends with every refresh), falling back to IP only without one.
