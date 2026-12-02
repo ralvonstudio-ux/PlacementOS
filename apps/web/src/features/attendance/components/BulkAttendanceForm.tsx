@@ -25,7 +25,7 @@ const STATUS_BUTTONS: { status: AttendanceStatus; icon: React.ReactNode; label: 
   { status: 'present', icon: <CheckCircle2 className="w-4 h-4" />, label: 'P',  activeClass: 'bg-green-600 text-white border-green-600' },
   { status: 'absent',  icon: <XCircle      className="w-4 h-4" />, label: 'A',  activeClass: 'bg-red-600 text-white border-red-600' },
   { status: 'late',    icon: <Clock        className="w-4 h-4" />, label: 'L',  activeClass: 'bg-yellow-500 text-white border-yellow-500' },
-  { status: 'excused', icon: <Calendar     className="w-4 h-4" />, label: 'EX', activeClass: 'bg-[#4F46E5] text-white border-blue-600' },
+  { status: 'excused', icon: <Calendar     className="w-4 h-4" />, label: 'EX', activeClass: 'bg-violet-600 text-white border-violet-600' },
 ];
 
 export function BulkAttendanceForm({ candidates, batch, track, date, onSuccess, onCancel }: Props) {
@@ -161,7 +161,7 @@ export function BulkAttendanceForm({ candidates, batch, track, date, onSuccess, 
               placeholder="Note (optional)"
               value={row.note}
               onChange={(e) => setNote(row.candidateId, e.target.value)}
-              className="w-full sm:w-36 shrink-0 text-xs border border-gray-200 rounded-lg px-2 py-1.5 text-gray-700 placeholder-gray-300 focus:outline-none focus:border-[#4F46E5]"
+              className="w-full sm:w-36 shrink-0 text-xs border border-gray-200 rounded-lg px-2 py-1.5 text-gray-700 placeholder-gray-300 focus:outline-none focus:border-violet-600"
             />
           </div>
         ))}
@@ -180,7 +180,7 @@ export function BulkAttendanceForm({ candidates, batch, track, date, onSuccess, 
           type="button"
           onClick={handleSubmit}
           disabled={isPending}
-          className="px-6 py-2 text-sm font-semibold bg-[#4F46E5] text-white rounded-lg hover:bg-[#4338CA] disabled:opacity-50 transition-colors"
+          className="px-6 py-2 text-sm font-semibold bg-violet-600 text-white rounded-lg hover:bg-violet-700 disabled:opacity-50 transition-colors"
         >
           {isPending ? 'Saving…' : `Submit Attendance (${rows.length})`}
         </button>

@@ -8,7 +8,7 @@ import { CodingQuestionPanel, DEFAULT_STARTER } from '../components/CodingQuesti
 import { extractErrorMessage } from '@/services/api';
 import type { TestQuestionForCandidate, TestViolationType, StartTestAttemptResult, CodingLanguage, CodeSubmission } from '@placementos/types';
 
-const PRIMARY_BTN = 'bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 text-white hover:opacity-90 transition-opacity';
+const PRIMARY_BTN = 'bg-gradient-to-r from-violet-600 to-violet-500 text-white hover:opacity-90 transition-opacity';
 
 type Phase = 'instructions' | 'in_progress' | 'submitted' | 'auto_submitted' | 'disconnected';
 
@@ -992,7 +992,7 @@ export function TestTakingPage() {
                 onClick={() => setCurrentIndex(qi)}
                 disabled={fullscreenLost}
                 className={`w-9 h-9 rounded-lg text-xs font-semibold transition-colors ${
-                  qi === currentIndex ? 'bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 text-white' : isAnswered(questions[qi], answers[qi]) ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-gray-50 text-gray-500 border border-gray-200'
+                  qi === currentIndex ? 'bg-gradient-to-r from-violet-600 to-violet-500 text-white' : isAnswered(questions[qi], answers[qi]) ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-gray-50 text-gray-500 border border-gray-200'
                 }`}
               >
                 {n + 1}
@@ -1111,7 +1111,7 @@ export function TestTakingPage() {
               <button
                 key={qi}
                 onClick={() => setCurrentIndex(qi)}
-                className={`w-8 h-8 rounded-lg text-xs font-semibold ${qi === currentIndex ? 'bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 text-white' : isAnswered(questions[qi], answers[qi]) ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-400'}`}
+                className={`w-8 h-8 rounded-lg text-xs font-semibold ${qi === currentIndex ? 'bg-gradient-to-r from-violet-600 to-violet-500 text-white' : isAnswered(questions[qi], answers[qi]) ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-400'}`}
               >
                 {n + 1}
               </button>

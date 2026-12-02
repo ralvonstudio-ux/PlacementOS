@@ -33,7 +33,7 @@ export function AppLayout() {
   const canReceiveMessages = user?.role === 'candidate' || user?.role === 'faculty';
 
   return (
-    <div className={cn('flex h-screen overflow-hidden bg-white')}>
+    <div className={cn('flex h-screen overflow-hidden bg-gray-50')}>
       {canReceiveMessages && <HighPriorityMessageOverlay />}
 
       {sidebarOpen && (

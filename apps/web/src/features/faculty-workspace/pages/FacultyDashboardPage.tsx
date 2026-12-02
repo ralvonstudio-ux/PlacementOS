@@ -76,13 +76,16 @@ export function FacultyDashboardPage() {
 
   return (
     <PageContainer className="pb-6">
+      {/* Phones: one stacked column. Desktop: a bento — hero + leave on top,
+          today's classes beside a 2-column grid of quick actions. */}
+      <div className="flex flex-col gap-6 lg:grid lg:grid-cols-3 lg:gap-4">
       {/* Hero */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-violet-600 via-purple-600 to-pink-500 text-white p-6 mb-6 shadow-lg shadow-violet-500/25">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-violet-700 via-violet-600 to-pink-500 text-white p-6 shadow-lg shadow-violet-500/25 lg:col-span-2 lg:row-start-1 lg:flex lg:flex-col lg:justify-center lg:p-8">
         <div className="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/10 pointer-events-none" />
         <div className="absolute right-8 -bottom-12 w-28 h-28 rounded-full bg-white/10 pointer-events-none" />
         <div className="relative">
           <p className="text-sm text-white/80">{greeting()},</p>
-          <h1 className="text-3xl font-bold mt-0.5 leading-tight">{user?.firstName ?? 'there'}</h1>
+          <h1 className="font-display text-3xl lg:text-4xl font-bold mt-0.5 leading-tight">{user?.firstName ?? 'there'}</h1>
           <p className="text-sm text-white/70 mt-1">{formatToday()}</p>
           <button
             type="button"
@@ -95,17 +98,18 @@ export function FacultyDashboardPage() {
       </div>
 
       {/* Today's classes */}
+      <section className="lg:col-start-1 lg:row-start-2">
       <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Today&apos;s Classes</p>
       {isLoading ? (
-        <div className="space-y-2 mb-6">
+        <div className="space-y-2">
           {[1, 2].map((i) => <div key={i} className="h-16 bg-gray-100 rounded-2xl animate-pulse" />)}
         </div>
       ) : todaysSessions.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 text-center text-sm text-gray-400 mb-6">
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 text-center text-sm text-gray-400">
           No sessions scheduled for you today.
         </div>
       ) : (
-        <div className="space-y-2 mb-6">
+        <div className="space-y-2">
           {todaysSessions.map((s) => (
             <ListRow key={s._id} onClick={() => navigate(`/faculty/attendance/${encodeURIComponent(s.batch)}/${encodeURIComponent(s.track)}`)}>
               <div className="text-xs font-semibold text-gray-400 w-[74px] shrink-0">{s.startTime}–{s.endTime}</div>
@@ -118,9 +122,12 @@ export function FacultyDashboardPage() {
         </div>
       )}
 
+      </section>
+
       {/* Quick links */}
+      <section className="lg:col-span-2 lg:col-start-2 lg:row-start-2">
       <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Quick Actions</p>
-      <div className="space-y-2 mb-6">
+      <div className="space-y-2 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-3">
         {quickLinks.map((l) => (
           <ListRow key={l.title} onClick={l.onClick}>
             <div className="w-10 h-10 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0">
@@ -135,7 +142,10 @@ export function FacultyDashboardPage() {
         ))}
       </div>
 
+      </section>
+
       {/* My Leave */}
+      <section className="lg:col-start-3 lg:row-start-1">
       <div className="flex items-center justify-between mb-3">
         <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">My Leave</p>
         <button
@@ -163,6 +173,8 @@ export function FacultyDashboardPage() {
           ))}
         </div>
       )}
+      </section>
+      </div>
     </PageContainer>
   );
 }
