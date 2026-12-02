@@ -8,6 +8,7 @@
     "start": "cross-env UV_THREADPOOL_SIZE=16 node dist/server.js",
     "type-check": "tsc --noEmit",
     "test": "vitest run",
+    "create-admin": "tsx src/scripts/create-admin.ts",
     "seed:demo-institute": "tsx src/scripts/seed-demo-institute.ts",
     "dev:memory": "cross-env UV_THREADPOOL_SIZE=16 tsx src/scripts/dev-memory-server.ts"
   },

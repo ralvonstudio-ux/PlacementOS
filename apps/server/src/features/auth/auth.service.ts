@@ -1,48 +1,14 @@
 import crypto from 'crypto';
 import bcrypt from 'bcrypt';
-import { User } from '../users/user.model';
 import { userRepository } from '../users/user.repository';
 import { tokenService, AccessTokenPayload } from './token.service';
 import { UnauthorizedError, ValidationError } from '../../middlewares/errorHandler';
-import { loginSchema, changePasswordSchema, registerSchema, updateMeSchema } from '../users/user.validation';
+import { loginSchema, changePasswordSchema, updateMeSchema } from '../users/user.validation';
 import { logger } from '../../lib/logger';
 
 const SALT_ROUNDS = 12;
 
 export const authService = {
-  async register(rawInput: unknown): Promise<{ accessToken: string; refreshToken: string; sessionId: string; user: AccessTokenPayload }> {
-    const data = registerSchema.parse(rawInput);
-
-    const existing = await userRepository.findByEmail(data.email);
-    if (existing) throw new ValidationError('A user with this email already exists');
-
-    const passwordHash = await bcrypt.hash(data.password, SALT_ROUNDS);
-    const user = await userRepository.create({
-      firstName: data.firstName,
-      lastName: data.lastName,
-      email: data.email,
-      passwordHash,
-      role: data.role,
-      instituteId: data.instituteId,
-    });
-
-    const payload: AccessTokenPayload = {
-      userId: user._id.toString(),
-      email: user.email,
-      role: user.role,
-      instituteId: user.instituteId,
-      firstName: user.firstName,
-      lastName: user.lastName,
-    };
-    const accessToken = tokenService.generateAccessToken(payload);
-    const sessionId = crypto.randomUUID();
-    const refreshToken = tokenService.generateRefreshToken({ ...payload, tokenVersion: user.tokenVersion, sessionId });
-
-    logger.info('User registered', { userId: payload.userId, email: user.email });
-
-    return { accessToken, refreshToken, sessionId, user: payload };
-  },
-
   async login(
     rawInput: unknown,
     ip?: string
@@ -169,34 +135,5 @@ export const authService = {
     await userRepository.updatePassword(userId, newHash);
 
     logger.info('Password changed', { userId });
-  },
-
-  /** Dev-only convenience — seeds a single admin account for a given institute. */
-  async seedFirstAdmin(instituteId: string): Promise<{ email: string; password: string }> {
-    const password = 'Admin@123';
-    const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
-
-    const existing = await User.findOne({ email: 'admin@placementos.app' });
-    if (existing) {
-      await User.updateOne(
-        { email: 'admin@placementos.app' },
-        { $set: { passwordHash, instituteId, status: 'active', tokenVersion: existing.tokenVersion + 1 } }
-      );
-      logger.info('Seed: admin password reset', { instituteId });
-      return { email: 'admin@placementos.app', password };
-    }
-
-    await User.create({
-      firstName: 'System',
-      lastName: 'Administrator',
-      email: 'admin@placementos.app',
-      passwordHash,
-      role: 'admin',
-      instituteId,
-      status: 'active',
-    });
-
-    logger.info('Seed: first admin created', { instituteId });
-    return { email: 'admin@placementos.app', password };
   },
 };
