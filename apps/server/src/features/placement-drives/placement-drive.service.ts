@@ -105,10 +105,33 @@ function toDriveDoc(input: Partial<DriveInput>): Partial<IPlacementDrive> {
   const { rounds, applicationDeadline, driveDate, ...rest } = input;
   return {
     ...rest,
-    ...(rounds ? { rounds: rounds.map((r) => ({ ...r, scheduledAt: r.scheduledAt ? new Date(r.scheduledAt) : undefined })) } : {}),
+    ...(rounds ? { rounds: rounds.map((r) => ({ name: r.name, type: r.type, scheduledAt: r.scheduledAt ? new Date(r.scheduledAt) : undefined })) } : {}),
     ...('applicationDeadline' in input ? { applicationDeadline: applicationDeadline ? new Date(applicationDeadline) : undefined } : {}),
     ...('driveDate' in input ? { driveDate: driveDate ? new Date(driveDate) : undefined } : {}),
   } as Partial<IPlacementDrive>;
+}
+
+/** Optional top-level fields an edit may clear by sending `null` (a missing key means "leave as is"). */
+const CLEARABLE_FIELDS = ['companyWebsite', 'description', 'ctcLpa', 'stipendPerMonth', 'location', 'applicationDeadline', 'driveDate'] as const;
+
+/** After rounds are reordered/removed/added, moves each application's recorded results to the
+ *  round's new position (results are stored by position). Results of removed rounds are dropped.
+ *  Application status is left alone — it may have been set by hand. */
+async function remapRoundResults(instituteId: string, driveId: string, rounds: { from?: number }[]): Promise<void> {
+  if (!rounds.some((r) => r.from !== undefined)) return; // the client didn't say where rounds came from
+  const newIndex = new Map<number, number>();
+  rounds.forEach((r, i) => {
+    if (r.from !== undefined && !newIndex.has(r.from)) newIndex.set(r.from, i);
+  });
+  for (const a of await driveApplicationRepository.listForDrive(instituteId, driveId)) {
+    const before = a.roundResults ?? [];
+    const after = before
+      .filter((r) => newIndex.has(r.roundIndex))
+      .map((r) => ({ ...r, roundIndex: newIndex.get(r.roundIndex)! }))
+      .sort((x, y) => x.roundIndex - y.roundIndex);
+    const unchanged = after.length === before.length && after.every((r, i) => r.roundIndex === before[i].roundIndex);
+    if (!unchanged) await driveApplicationRepository.update(idOf(a), { roundResults: after });
+  }
 }
 
 // ── Eligibility ──────────────────────────────────────────────────────────────
@@ -204,9 +227,13 @@ export const placementDriveService = {
   },
 
   async update(id: string, rawInput: unknown, ctx: AuthContext): Promise<PlacementDriveDetail> {
-    const input = updateDriveSchema.parse(rawInput);
-    const drive = await placementDriveRepository.update(id, ctx.instituteId, { ...toDriveDoc(input), updatedBy: ctx.userId });
+    const raw = { ...((rawInput ?? {}) as Record<string, unknown>) };
+    const unset = CLEARABLE_FIELDS.filter((k) => raw[k] === null);
+    unset.forEach((k) => delete raw[k]);
+    const input = updateDriveSchema.parse(raw);
+    const drive = await placementDriveRepository.update(id, ctx.instituteId, { ...toDriveDoc(input), updatedBy: ctx.userId }, unset);
     if (!drive) throw new NotFoundError('Placement drive');
+    if (input.rounds) await remapRoundResults(ctx.instituteId, id, input.rounds);
     return this.getDetail(id, ctx);
   },
 

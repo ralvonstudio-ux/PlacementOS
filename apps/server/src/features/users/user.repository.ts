@@ -8,6 +8,7 @@ interface CreateUserInput {
   email: string;
   username?: string;
   phone?: string;
+  mustResetPassword?: boolean;
   passwordHash: string;
   role: IUser['role'];
   instituteId: string;
@@ -110,8 +111,9 @@ export const userRepository = {
     await User.updateOne({ _id: id }, { $inc: { tokenVersion: 1 } });
   },
 
-  async updatePassword(id: string, passwordHash: string): Promise<void> {
-    await User.updateOne({ _id: id }, { $set: { passwordHash }, $inc: { tokenVersion: 1 } });
+  /** `mustResetPassword` = true when staff issue a temporary one; any password the user picks clears it. */
+  async updatePassword(id: string, passwordHash: string, mustResetPassword = false): Promise<void> {
+    await User.updateOne({ _id: id }, { $set: { passwordHash, mustResetPassword }, $inc: { tokenVersion: 1 } });
   },
 
   async updateLastLogin(id: string): Promise<void> {

@@ -1,7 +1,10 @@
 import { Request, Response, NextFunction } from 'express';
 import { tokenService } from '../features/auth/token.service';
-import { UnauthorizedError } from './errorHandler';
+import { AppError, UnauthorizedError } from './errorHandler';
 import { attachRequestUser } from './requestContext';
+
+/** What a user holding a temporary password may still call: see who they are, set a new password, sign out. */
+const ALLOWED_WHILE_PASSWORD_RESET_PENDING = ['/auth/me', '/auth/change-password', '/auth/logout'];
 
 export const authenticate = (req: Request, _res: Response, next: NextFunction): void => {
   const header = req.headers.authorization;
@@ -21,6 +24,13 @@ export const authenticate = (req: Request, _res: Response, next: NextFunction): 
       firstName: payload.firstName,
       lastName: payload.lastName,
     };
+    if (payload.mustResetPassword) {
+      const path = req.originalUrl.split('?')[0].replace(/\/+$/, '');
+      if (!ALLOWED_WHILE_PASSWORD_RESET_PENDING.some((allowed) => path.endsWith(allowed))) {
+        next(new AppError('Set a new password before continuing', 403, 'PASSWORD_RESET_REQUIRED'));
+        return;
+      }
+    }
     attachRequestUser({ userId: payload.userId, instituteId: payload.instituteId, role: payload.role });
     next();
   } catch {

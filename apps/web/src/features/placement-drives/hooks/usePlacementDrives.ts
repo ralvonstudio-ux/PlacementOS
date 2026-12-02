@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { placementDrivesApi } from '../api/placement-drives.api';
 import type {
   CreatePlacementDrivePayload,
+  UpdatePlacementDrivePayload,
   PlacementDriveDetail,
   RecordRoundResultPayload,
   SetApplicationStatusPayload,
@@ -49,7 +50,7 @@ export const useCreateDrive = () => {
 };
 
 export const useUpdateDrive = () =>
-  useDriveMutation(({ id, payload }: { id: string; payload: Partial<CreatePlacementDrivePayload> }) => placementDrivesApi.update(id, payload));
+  useDriveMutation(({ id, payload }: { id: string; payload: UpdatePlacementDrivePayload }) => placementDrivesApi.update(id, payload));
 
 export const useSetDriveStatus = () =>
   useDriveMutation(({ id, status }: { id: string; status: DriveStatus }) => placementDrivesApi.setStatus(id, { status }));

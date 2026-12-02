@@ -2198,6 +2198,8 @@ export interface DriveRound {
   name: string;
   type: DriveRoundType;
   scheduledAt?: string;
+  /** Sent when editing: this round's position before the edit, so recorded results follow it. */
+  from?: number;
 }
 
 /** Who may apply. Empty lists mean "no restriction" on that dimension. */
@@ -2235,6 +2237,12 @@ export interface PlacementDrive {
 }
 
 export type CreatePlacementDrivePayload = Omit<PlacementDrive, '_id' | 'status' | 'applicantCount' | 'selectedCount' | 'createdAt' | 'updatedAt'>;
+
+/** Optional fields an edit can clear by sending `null`; leaving a key out keeps its value. */
+export type ClearableDriveField = 'companyWebsite' | 'description' | 'ctcLpa' | 'stipendPerMonth' | 'location' | 'applicationDeadline' | 'driveDate';
+export type UpdatePlacementDrivePayload = Partial<Omit<CreatePlacementDrivePayload, ClearableDriveField>> & {
+  [K in ClearableDriveField]?: CreatePlacementDrivePayload[K] | null;
+};
 
 /** applied → shortlisted (cleared ≥1 round) → selected, or rejected at any round; withdrawn by the student. */
 export type DriveApplicationStatus = 'applied' | 'shortlisted' | 'selected' | 'rejected' | 'withdrawn';

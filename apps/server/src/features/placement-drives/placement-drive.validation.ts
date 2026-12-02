@@ -35,6 +35,9 @@ export const driveSchema = z
           name: z.string().trim().min(1, 'Round name is required').max(80),
           type: z.enum(['aptitude', 'technical', 'coding', 'group_discussion', 'interview', 'hr', 'other']).default('other'),
           scheduledAt: optionalDate,
+          // Editing only: the round's position before this edit, so recorded results follow the
+          // round when rounds are reordered or removed. Never stored.
+          from: z.number().int().min(0).optional(),
         })
       )
       .max(10)

@@ -26,8 +26,13 @@ export const placementDriveRepository = {
     return PlacementDrive.findOne({ _id: id, instituteId }).lean<LeanDrive | null>();
   },
 
-  async update(id: string, instituteId: string, data: Partial<IPlacementDrive>): Promise<LeanDrive | null> {
-    return PlacementDrive.findOneAndUpdate({ _id: id, instituteId }, { $set: data }, { new: true }).lean<LeanDrive | null>();
+  /** `unset` lists optional fields to clear (a $set can't remove one). */
+  async update(id: string, instituteId: string, data: Partial<IPlacementDrive>, unset: string[] = []): Promise<LeanDrive | null> {
+    return PlacementDrive.findOneAndUpdate(
+      { _id: id, instituteId },
+      { $set: data, ...(unset.length ? { $unset: Object.fromEntries(unset.map((k) => [k, 1])) } : {}) },
+      { new: true }
+    ).lean<LeanDrive | null>();
   },
 
   async remove(id: string, instituteId: string): Promise<void> {
