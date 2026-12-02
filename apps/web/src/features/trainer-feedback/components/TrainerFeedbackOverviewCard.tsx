@@ -3,7 +3,7 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 
 import { Star } from 'lucide-react';
 import { useTrainerFeedbackOverview } from '../hooks/useTrainerFeedback';
 
-const BAR_COLOR = '#7C3AED';
+const BAR_COLOR = '#3349E4';
 const BAR_COLOR_LOW = '#F59E0B';
 
 export function TrainerFeedbackOverviewCard() {

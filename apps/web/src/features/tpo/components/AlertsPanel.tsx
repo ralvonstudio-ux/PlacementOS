@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 import type { TpoAlert } from '@placementos/types';
 
 const SEVERITY_CONFIG = {
-  info:     { icon: Info,          bg: 'bg-[#A855F7]/10', border: 'border-[#A855F7]/20', text: 'text-[#4C1D95]',  icon_color: 'text-[#7C3AED]' },
+  info:     { icon: Info,          bg: 'bg-violet-50', border: 'border-violet-100', text: 'text-violet-900',  icon_color: 'text-violet-600' },
   warning:  { icon: AlertTriangle, bg: 'bg-amber-50',      border: 'border-amber-100',    text: 'text-amber-700', icon_color: 'text-amber-500' },
   critical: { icon: XCircle,       bg: 'bg-red-50',        border: 'border-red-100',      text: 'text-red-700',   icon_color: 'text-red-500' },
 } as const;

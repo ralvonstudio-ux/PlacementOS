@@ -151,7 +151,7 @@ export function CodingQuestionPanel({ attemptId, questionIndex, question, code, 
           <button
             onClick={handleSubmitCode}
             disabled={disabled || busy || !code.trim()}
-            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 text-white text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-gradient-to-r from-violet-600 to-violet-500 text-white text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-50"
           >
             {submitCode.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
             Submit code

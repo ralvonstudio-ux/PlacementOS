@@ -1,4 +1,27 @@
 import type { Config } from 'tailwindcss';
+import colors from 'tailwindcss/colors';
+
+// ── Brand palette ──────────────────────────────────────────────────────────────
+// The app's components were written against Tailwind's `violet` (brand),
+// `pink` (accent) and `gray` (neutral) scales. Rather than touch ~1,700 class
+// names, those three scales are remapped here — so `bg-violet-600` renders the
+// brand blue, `to-pink-500` the cyan accent, and `text-gray-*` cool slate.
+// `brand` / `accent` are aliases for new code. Keep in sync with globals.css.
+const brand = {
+  50: '#EFF3FF',
+  100: '#DFE7FF',
+  200: '#C3D2FE',
+  300: '#9CB3FC',
+  400: '#6F8BF8',
+  500: '#4A66F1',
+  600: '#3349E4',
+  700: '#2A39C9',
+  800: '#2632A2',
+  900: '#252F80',
+  950: '#171C4A',
+};
+const accent = colors.cyan;
+const neutral = colors.slate;
 
 const config: Config = {
   darkMode: ['class'],
@@ -16,6 +39,11 @@ const config: Config = {
     },
     extend: {
       colors: {
+        violet: brand,
+        pink: accent,
+        gray: neutral,
+        brand,
+        'brand-accent': accent,
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
@@ -119,6 +147,15 @@ const config: Config = {
         travel: 'travel 1.8s ease-in-out infinite',
       },
       fontFamily: {
+        display: [
+          '"Plus Jakarta Sans"',
+          'Inter',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"Segoe UI"',
+          'system-ui',
+          'sans-serif',
+        ],
         sans: [
           'Inter',
           '-apple-system',

@@ -286,7 +286,7 @@ export function ResumeBuilderPage() {
               <svg viewBox="0 0 40 40" className="w-11 h-11 -rotate-90">
                 <circle cx="20" cy="20" r="16" fill="none" stroke="#f1f5f9" strokeWidth="4" />
                 <circle
-                  cx="20" cy="20" r="16" fill="none" stroke="#7c3aed" strokeWidth="4" strokeLinecap="round"
+                  cx="20" cy="20" r="16" fill="none" stroke="#3349E4" strokeWidth="4" strokeLinecap="round"
                   strokeDasharray={2 * Math.PI * 16}
                   strokeDashoffset={2 * Math.PI * 16 * (1 - completion / 100)}
                 />

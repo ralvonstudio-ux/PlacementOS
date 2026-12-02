@@ -2,20 +2,19 @@ import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { User, Lock, KeyRound, Loader2, ArrowLeft, ArrowRight, Eye, EyeOff, CheckCircle2, MailCheck } from 'lucide-react';
 import { authApi } from '../api/auth.api';
+import { AuthShell, authInputCls, authPrimaryBtnCls } from '../components/AuthShell';
 
 type Step = 'request' | 'code' | 'done';
 
-const inputCls =
-  'w-full h-11 pl-10 pr-4 rounded-xl border border-white/[0.06] bg-[#17102B] text-base text-white placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all duration-150';
-const primaryBtn =
-  'w-full h-11 rounded-xl bg-violet-600 hover:bg-violet-500 active:bg-violet-700 text-base font-bold text-white flex items-center justify-center gap-2 transition-all duration-200 shadow-md shadow-violet-600/10 disabled:opacity-50 disabled:cursor-not-allowed';
+const inputCls = authInputCls;
+const primaryBtn = authPrimaryBtnCls;
 
 function Field({ id, label, icon: Icon, children }: { id: string; label: string; icon: typeof User; children: ReactNode }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-zinc-300 mb-1.5">{label}</label>
+      <label htmlFor={id} className="block text-sm font-medium text-gray-700 mb-1.5">{label}</label>
       <div className="relative">
-        <Icon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 pointer-events-none" />
+        <Icon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
         {children}
       </div>
     </div>
@@ -70,30 +69,22 @@ export const ForgotPasswordPage = () => {
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#0B0620] flex items-center justify-center px-4 py-8 text-white font-sans relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute -top-40 right-0 h-[32rem] w-[32rem] rounded-full bg-violet-600/15 blur-[120px]" />
-        <div className="absolute bottom-0 left-1/4 h-[26rem] w-[26rem] rounded-full bg-pink-600/10 blur-[120px]" />
-      </div>
-
-      <div className="relative w-full max-w-[410px] rounded-[28px] border border-white/[0.08] bg-[#120B25] p-6 shadow-[0_25px_60px_rgba(0,0,0,0.85)]">
-        <div className="mb-4 flex justify-center">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white ring-2 ring-violet-500/70 shadow-[0_0_45px_rgba(124,58,237,0.35)]">
-            {step === 'done' ? <CheckCircle2 className="w-7 h-7 text-green-600" /> : <KeyRound className="w-6 h-6 text-violet-700" />}
-          </div>
+    <AuthShell>
+        <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-50 ring-1 ring-violet-100">
+          {step === 'done' ? <CheckCircle2 className="w-6 h-6 text-green-600" /> : <KeyRound className="w-5 h-5 text-violet-600" />}
         </div>
 
         {step === 'request' && (
           <>
-            <div className="mb-5 text-center">
-              <h1 className="text-xl font-bold tracking-tight">Forgot your password?</h1>
-              <p className="mt-1 text-sm text-zinc-400">Enter your roll number or email. We'll email you a 6-digit code to set a new password.</p>
+            <div className="mb-6">
+              <h1 className="font-display text-2xl font-bold text-gray-900">Forgot your password?</h1>
+              <p className="mt-1 text-sm text-gray-500">Enter your roll number or email. We'll email you a 6-digit code to set a new password.</p>
             </div>
             <form onSubmit={requestCode} noValidate className="space-y-4">
               <Field id="identifier" label="Roll number or email" icon={User}>
                 <input id="identifier" autoComplete="username" autoFocus value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="e.g. cse-2026-014 or you@college.edu" className={inputCls} />
               </Field>
-              {error && <p className="rounded-xl bg-red-950/40 border border-red-900/30 px-4 py-3 text-sm font-medium text-red-400">{error}</p>}
+              {error && <p className="rounded-xl bg-red-50 border border-red-100 px-4 py-3 text-sm font-medium text-red-600">{error}</p>}
               <button type="submit" disabled={busy || !identifier.trim()} className={primaryBtn}>
                 {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <>Send code <ArrowRight className="w-4 h-4" /></>}
               </button>
@@ -103,12 +94,12 @@ export const ForgotPasswordPage = () => {
 
         {step === 'code' && (
           <>
-            <div className="mb-4 text-center">
-              <h1 className="text-xl font-bold tracking-tight">Check your email</h1>
-              <p className="mt-1 text-sm text-zinc-400">Enter the code we sent for <span className="text-zinc-200 font-medium">{identifier}</span> and choose a new password.</p>
+            <div className="mb-5">
+              <h1 className="font-display text-2xl font-bold text-gray-900">Check your email</h1>
+              <p className="mt-1 text-sm text-gray-500">Enter the code we sent for <span className="text-gray-900 font-medium">{identifier}</span> and choose a new password.</p>
             </div>
             {notice && (
-              <p className="mb-4 flex gap-2 rounded-xl bg-violet-950/30 border border-violet-900/30 px-4 py-3 text-sm text-violet-200">
+              <p className="mb-4 flex gap-2 rounded-xl bg-violet-50 border border-violet-100 px-4 py-3 text-sm text-violet-800">
                 <MailCheck className="w-4 h-4 shrink-0 mt-0.5" /> {notice}
               </p>
             )}
@@ -128,20 +119,20 @@ export const ForgotPasswordPage = () => {
               </Field>
               <Field id="new-password" label="New password" icon={Lock}>
                 <input id="new-password" type={showPassword ? 'text' : 'password'} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 8 characters" className={`${inputCls} pr-11`} />
-                <button type="button" onClick={() => setShowPassword((v) => !v)} className="absolute right-0 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center text-zinc-500 hover:text-zinc-300" aria-label={showPassword ? 'Hide password' : 'Show password'}>
+                <button type="button" onClick={() => setShowPassword((v) => !v)} className="absolute right-0 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center text-gray-400 hover:text-gray-600" aria-label={showPassword ? 'Hide password' : 'Show password'}>
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </Field>
               <Field id="confirm-password" label="Confirm new password" icon={Lock}>
                 <input id="confirm-password" type={showPassword ? 'text' : 'password'} autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Type it again" className={inputCls} />
               </Field>
-              {error && <p className="rounded-xl bg-red-950/40 border border-red-900/30 px-4 py-3 text-sm font-medium text-red-400">{error}</p>}
+              {error && <p className="rounded-xl bg-red-50 border border-red-100 px-4 py-3 text-sm font-medium text-red-600">{error}</p>}
               <button type="submit" disabled={busy || code.length !== 6 || !password || !confirm} className={primaryBtn}>
                 {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Set new password'}
               </button>
-              <p className="text-center text-sm text-zinc-400">
+              <p className="text-center text-sm text-gray-500">
                 No email?{' '}
-                <button type="button" onClick={() => requestCode()} disabled={busy} className="font-semibold text-violet-400 hover:text-violet-300 disabled:opacity-50">Send a new code</button>
+                <button type="button" onClick={() => requestCode()} disabled={busy} className="font-semibold text-violet-600 hover:text-violet-700 disabled:opacity-50">Send a new code</button>
                 {' '}· check spam, or ask your TPO to reset it.
               </p>
             </form>
@@ -149,9 +140,9 @@ export const ForgotPasswordPage = () => {
         )}
 
         {step === 'done' && (
-          <div className="text-center">
-            <h1 className="text-xl font-bold tracking-tight">Password updated</h1>
-            <p className="mt-1 mb-5 text-sm text-zinc-400">You can sign in with your new password. You've been signed out on your other devices.</p>
+          <div>
+            <h1 className="font-display text-2xl font-bold text-gray-900">Password updated</h1>
+            <p className="mt-1 mb-5 text-sm text-gray-500">You can sign in with your new password. You've been signed out on your other devices.</p>
             <button onClick={() => navigate('/login', { replace: true })} className={primaryBtn}>
               Go to sign in <ArrowRight className="w-4 h-4" />
             </button>
@@ -159,13 +150,12 @@ export const ForgotPasswordPage = () => {
         )}
 
         {step !== 'done' && (
-          <div className="mt-5 pt-4 border-t border-white/[0.08] text-center">
-            <Link to="/login" className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-white">
+          <div className="mt-5 pt-4 border-t border-gray-100">
+            <Link to="/login" className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-900">
               <ArrowLeft className="w-4 h-4" /> Back to sign in
             </Link>
           </div>
         )}
-      </div>
-    </div>
+    </AuthShell>
   );
 };
