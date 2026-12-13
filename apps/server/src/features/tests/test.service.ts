@@ -463,6 +463,12 @@ export const testService = {
     if (test.status !== 'approved') throw new ValidationError('Only an approved test can be assigned');
 
     if (data.targetType === 'batch') {
+      // Students see a batch assignment only when their batch matches it exactly, so a typo (or a
+      // batch with nobody active in it) would send the paper to no one without any sign of it.
+      const roster = await candidateRepository.findByBatch(ctx.instituteId, data.batch!);
+      if (!roster.some((c) => c.status === 'active')) {
+        throw new ValidationError(`No active students in batch "${data.batch}". Pick a batch from the list (batch names must match exactly).`);
+      }
       if (ctx.role === 'faculty') await assertFacultyCanAccessQuestionBank(ctx, data.batch!, test.track ?? '');
     } else if (ctx.role === 'faculty') {
       throw new ForbiddenError('Only a TPO/admin can assign a test to specific students');
