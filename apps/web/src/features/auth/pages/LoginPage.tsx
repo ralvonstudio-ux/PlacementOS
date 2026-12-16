@@ -69,9 +69,9 @@ export const LoginPage = () => {
     <AuthShell>
       <h1 className="sr-only">PlacementOS — Sign In</h1>
 
-      <div className="mb-7">
-        <h2 className="font-display text-2xl font-bold text-gray-900 sm:text-3xl">Welcome back</h2>
-        <p className="mt-1.5 text-sm text-gray-500">Sign in to your placement cell account.</p>
+      <div className="mb-6">
+        <h2 className="font-display text-[26px] font-bold leading-tight text-gray-900 sm:text-3xl">Welcome back</h2>
+        <p className="mt-1.5 text-sm text-gray-500">Sign in with the login your placement cell gave you.</p>
       </div>
       {(location.state as { notice?: string } | null)?.notice && (
         <p className="mb-4 rounded-xl border border-green-100 bg-green-50 px-4 py-3 text-sm font-medium text-green-700">{(location.state as { notice?: string }).notice}</p>
@@ -88,6 +88,10 @@ export const LoginPage = () => {
               id="email"
               type="text"
               autoComplete="username"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              enterKeyHint="next"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -102,7 +106,7 @@ export const LoginPage = () => {
             <label htmlFor="password" className="block text-sm font-medium text-gray-700">
               Password
             </label>
-            <Link to="/forgot-password" className="text-xs font-semibold text-violet-600 hover:text-violet-700">
+            <Link to="/forgot-password" className="-my-1 py-1 text-xs font-semibold text-violet-600 hover:text-violet-700">
               Forgot password?
             </Link>
           </div>
@@ -112,6 +116,7 @@ export const LoginPage = () => {
               id="password"
               type={showPassword ? 'text' : 'password'}
               autoComplete="current-password"
+              enterKeyHint="go"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -121,7 +126,7 @@ export const LoginPage = () => {
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
-              className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-gray-400 transition-colors hover:text-gray-600"
+              className="absolute right-0 top-1/2 flex h-12 w-12 sm:h-11 sm:w-11 -translate-y-1/2 items-center justify-center text-gray-400 transition-colors hover:text-gray-600"
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -143,7 +148,7 @@ export const LoginPage = () => {
           </div>
         )}
 
-        <button type="submit" disabled={isLoading || !email || !password} className={authPrimaryBtnCls}>
+        <button type="submit" disabled={isLoading || !email || !password} className={`${authPrimaryBtnCls} !mt-6`}>
           {isLoading ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -158,7 +163,7 @@ export const LoginPage = () => {
         </button>
       </form>
 
-      <div className="mt-6 flex items-start gap-3 rounded-2xl bg-gray-50 p-4 lg:bg-white lg:ring-1 lg:ring-gray-200/70">
+      <div className="mt-6 flex items-start gap-3 rounded-2xl bg-gray-50 p-4 ring-1 ring-gray-100">
         <LifeBuoy className="mt-0.5 h-4 w-4 shrink-0 text-violet-600" />
         <p className="text-sm text-gray-500">
           <span className="font-semibold text-gray-900">Need help?</span> Contact your TPO administrator for your login details.

@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { candidatesApi } from '@/features/candidates/api/candidates.api';
 import { SwipeAttendanceDeck } from '../components/SwipeAttendanceDeck';
 import { AttendanceStatusBadge } from '../components/AttendanceStatusBadge';
@@ -68,13 +68,6 @@ export function BatchAttendancePage() {
     <div className="h-full flex flex-col overflow-hidden bg-[#F5F5F7] p-3 sm:p-6">
       {/* Header */}
       <div className="flex items-center gap-3 mb-3 sm:mb-4 shrink-0">
-        <button
-          onClick={() => navigate('/faculty/batches')}
-          className="p-2 rounded-lg hover:bg-white border border-transparent hover:border-gray-200 transition-colors shrink-0"
-          aria-label="Back"
-        >
-          <ArrowLeft className="w-4 h-4 text-gray-600" />
-        </button>
         <h1 className="text-lg sm:text-xl font-bold text-gray-900 truncate">
           Attendance — {batch} / {track}
         </h1>
