@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Pencil, Search } from 'lucide-react';
+import { useParams } from 'react-router-dom';
+import { Pencil, Search } from 'lucide-react';
 import type { Candidate } from '@placementos/types';
 import { candidatesApi } from '@/features/candidates/api/candidates.api';
 import { StudentNoteModal } from '../components/StudentNoteModal';
@@ -16,7 +16,6 @@ function initialsOf(name: string): string {
  *  itself (that screen only ever shows a name, by design). */
 export function BatchRosterPage() {
   const { batch, track } = useParams<{ batch: string; track: string }>();
-  const navigate = useNavigate();
   const [search, setSearch] = useState('');
   const [editing, setEditing] = useState<Candidate | null>(null);
 
@@ -35,13 +34,6 @@ export function BatchRosterPage() {
   return (
     <div className="min-h-screen bg-[#F5F5F7] p-3 sm:p-6">
       <div className="flex items-center gap-3 mb-4">
-        <button
-          onClick={() => navigate(-1)}
-          className="p-2 rounded-lg hover:bg-white border border-transparent hover:border-gray-200 transition-colors shrink-0"
-          aria-label="Back"
-        >
-          <ArrowLeft className="w-4 h-4 text-gray-600" />
-        </button>
         <div className="min-w-0">
           <h1 className="text-lg sm:text-xl font-bold text-gray-900 truncate">
             {batch} / {track}

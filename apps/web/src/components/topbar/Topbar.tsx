@@ -9,22 +9,12 @@ import { getHomePathForRole } from '@/features/auth/utils/roleHome';
 /** Root dashboard for each role — no "back" makes sense from here. */
 const HOME_PATHS = new Set(['/candidate', '/faculty', '/tpo', '/admin']);
 
-/** Pages that are a tab in the phone bottom bar — the bar itself is the way
- *  back from these, so the back arrow is hidden on phones there. */
-const TAB_ROOT_PATHS = new Set([
-  '/candidate/tests', '/candidate/practice-sheets', '/candidate/placements',
-  '/faculty/batches', '/faculty/attendance', '/messages',
-]);
-
-const WORKSPACE_LABELS: Record<string, string> = {
-  '/faculty': 'Trainer Workspace',
-  '/tpo': 'TPO Dashboard',
-  '/settings': 'Settings',
-};
-
-const getLabel = (pathname: string): string => {
-  const key = Object.keys(WORKSPACE_LABELS).find((k) => pathname.startsWith(k));
-  return key ? WORKSPACE_LABELS[key] : 'PlacementOS';
+/** Time-of-day greeting, on the same India clock the top bar shows. */
+const greetingFor = (d: Date): string => {
+  const h = Number(d.toLocaleString('en-IN', { hour: 'numeric', hour12: false, timeZone: 'Asia/Kolkata' })) % 24;
+  if (h >= 5 && h < 12) return 'Good morning';
+  if (h >= 12 && h < 17) return 'Good afternoon';
+  return 'Good evening';
 };
 
 const formatDate = (d: Date): string =>
@@ -113,10 +103,8 @@ export const Topbar = ({ onMenuToggle, hideMenuButton }: TopbarProps) => {
 
   const ROLE_LABELS: Record<string, string> = { faculty: 'Trainer', tpo: 'TPO', candidate: 'Student' };
 
-  // Students get their first name here instead of a generic "Student Portal"
-  // label — a more personal touch than a fixed section name.
-  const section = user?.role === 'candidate' ? user.firstName : getLabel(location.pathname);
   const now = useNow();
+  const greeting = greetingFor(now);
   const date = formatDate(now);
   const time = formatTime(now);
 
@@ -161,10 +149,7 @@ export const Topbar = ({ onMenuToggle, hideMenuButton }: TopbarProps) => {
         {showBack && (
           <button
             onClick={handleBack}
-            className={cn(
-              hideMenuButton && TAB_ROOT_PATHS.has(location.pathname) && 'max-lg:hidden',
-              'p-2.5 -ml-1 rounded-xl transition-colors text-gray-500 hover:bg-violet-50 hover:text-violet-700 active:scale-95 active:bg-violet-50'
-            )}
+            className="p-2.5 -ml-1 rounded-xl transition-colors text-gray-500 hover:bg-violet-50 hover:text-violet-700 active:scale-95 active:bg-violet-50"
             aria-label="Go back"
             title="Back"
           >
@@ -172,9 +157,19 @@ export const Topbar = ({ onMenuToggle, hideMenuButton }: TopbarProps) => {
           </button>
         )}
 
-        <nav aria-label="breadcrumb" className="flex items-center gap-1.5 shrink-0">
-          <span className="text-[15px] sm:text-sm font-semibold text-gray-900 truncate max-w-[46vw] sm:max-w-none">{section}</span>
-        </nav>
+        {/* Greeting + name — tapping it always returns to this role's home dashboard. */}
+        <button
+          type="button"
+          onClick={() => navigate(user ? getHomePathForRole(user.role) : '/')}
+          className="group flex min-w-0 flex-col items-start rounded-xl px-1.5 py-1 -ml-0.5 text-left transition-colors hover:bg-violet-50 active:bg-violet-50"
+          title="Go to home"
+          aria-label={user ? `${greeting}, ${user.firstName} — go to home` : 'Go to home'}
+        >
+          <span className="text-[11px] font-medium leading-tight text-gray-500">{greeting},</span>
+          <span className="max-w-[52vw] truncate text-[15px] font-bold leading-tight text-gray-900 group-hover:text-violet-700 sm:max-w-none">
+            {user?.firstName ?? 'there'}
+          </span>
+        </button>
 
         <div className="ml-auto flex items-center gap-2">
           <div className="hidden lg:flex items-center gap-1.5 h-8.5 px-3.5 rounded-full bg-white border border-[#E8E8E8] text-[12px] font-semibold text-gray-600 select-none tabular-nums">
