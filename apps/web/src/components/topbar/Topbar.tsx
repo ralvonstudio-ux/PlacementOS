@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import { NotificationBell } from '@/features/notifications/components/NotificationBell';
 import { getHomePathForRole } from '@/features/auth/utils/roleHome';
+import { BrandMark } from '@/features/auth/components/AuthShell';
 
 /** Root dashboard for each role — no "back" makes sense from here. */
 const HOME_PATHS = new Set(['/candidate', '/faculty', '/tpo', '/admin']);
@@ -157,17 +158,20 @@ export const Topbar = ({ onMenuToggle, hideMenuButton }: TopbarProps) => {
           </button>
         )}
 
-        {/* Greeting + name — tapping it always returns to this role's home dashboard. */}
+        {/* Logo + greeting + name — tapping any of it returns to this role's home dashboard. */}
         <button
           type="button"
           onClick={() => navigate(user ? getHomePathForRole(user.role) : '/')}
-          className="group flex min-w-0 flex-col items-start rounded-xl px-1.5 py-1 -ml-0.5 text-left transition-colors hover:bg-violet-50 active:bg-violet-50"
+          className="group flex min-w-0 items-center gap-2.5 rounded-xl py-1 pl-1 pr-2 -ml-0.5 text-left transition-colors hover:bg-violet-50 active:bg-violet-50"
           title="Go to home"
           aria-label={user ? `${greeting}, ${user.firstName} — go to home` : 'Go to home'}
         >
-          <span className="text-[11px] font-medium leading-tight text-gray-500">{greeting},</span>
-          <span className="max-w-[52vw] truncate text-[15px] font-bold leading-tight text-gray-900 group-hover:text-violet-700 sm:max-w-none">
-            {user?.firstName ?? 'there'}
+          <BrandMark className="h-9 w-9 text-base transition-transform group-active:scale-95" />
+          <span className="flex min-w-0 flex-col items-start">
+            <span className="text-[11px] font-medium leading-tight text-gray-500">{greeting},</span>
+            <span className="max-w-[44vw] truncate text-[15px] font-bold leading-tight text-gray-900 group-hover:text-violet-700 sm:max-w-none">
+              {user?.firstName ?? 'there'}
+            </span>
           </span>
         </button>
 
