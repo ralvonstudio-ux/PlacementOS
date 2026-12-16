@@ -44,7 +44,7 @@ function timeAgo(iso: string): string {
 }
 
 const tabCls = (active: boolean) =>
-  `inline-flex items-center gap-2 h-10 px-4 rounded-xl text-sm font-semibold transition-colors ${
+  `inline-flex items-center justify-center gap-1.5 sm:gap-2 h-11 sm:h-10 px-3 sm:px-4 rounded-xl text-[13px] sm:text-sm font-semibold whitespace-nowrap transition-colors ${
     active ? 'bg-violet-600 text-white' : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
   }`;
 
@@ -231,7 +231,7 @@ function StaffMessagesView() {
     <PageContainer narrow>
       <WorkspaceHeader title="Messages" subtitle="Send test access codes or announcements directly to chosen candidates and faculty" />
 
-      <div className="flex gap-2 mb-6">
+      <div className="grid grid-cols-2 sm:flex gap-2 mb-6">
         <button onClick={() => setTab('code')} className={tabCls(tab === 'code')}><KeyRound className="w-4 h-4" /> Send Access Code</button>
         <button onClick={() => setTab('message')} className={tabCls(tab === 'message')}><MessageSquare className="w-4 h-4" /> Send Message</button>
       </div>

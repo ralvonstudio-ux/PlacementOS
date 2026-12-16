@@ -35,11 +35,11 @@ export function CandidatePracticeSheetsPage() {
       <WorkspaceHeader title="Practice Sheets" subtitle="Curated sheets published by your TPO or faculty" />
 
       {isLoading ? (
-        <div className="grid gap-3 sm:grid-cols-2">{[1, 2, 3, 4].map((i) => <div key={i} className="h-24 bg-gray-100 rounded-2xl animate-pulse" />)}</div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{[1, 2, 3, 4].map((i) => <div key={i} className="h-24 bg-gray-100 rounded-2xl animate-pulse" />)}</div>
       ) : sheets.length === 0 ? (
         <EmptyState icon={BookMarked} title="No practice sheets yet" description="Sheets published for your batch will appear here." />
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {sheets.map((s) => (
             <button key={s._id} onClick={() => setActiveSheetId(s._id)} className="text-left bg-white rounded-2xl border border-gray-100 shadow-sm p-5 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
               <p className="text-sm font-semibold text-gray-900">{s.title}</p>

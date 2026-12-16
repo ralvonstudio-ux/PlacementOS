@@ -82,7 +82,7 @@ function PlacementReport({ stats, year, setYear }: { stats?: PlacementStats; yea
         <input value={year} onChange={(e) => setYear(e.target.value)} placeholder="All years" className="h-9 w-32 px-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/30" />
       </div>
       <StatsRow stats={stats} />
-      <div className="grid lg:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
           <h3 className="text-sm font-semibold text-gray-900 mb-4">Department-wise placement</h3>
           {!stats?.byDepartment.length ? <p className="text-sm text-gray-400">No students yet.</p> : (
@@ -177,11 +177,11 @@ export function TpoPlacementDrivesPage() {
           </div>
 
           {isLoading ? (
-            <div className="grid md:grid-cols-2 gap-4">{[1, 2, 3, 4].map((i) => <div key={i} className="h-44 bg-gray-100 rounded-2xl animate-pulse" />)}</div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">{[1, 2, 3, 4].map((i) => <div key={i} className="h-44 bg-gray-100 rounded-2xl animate-pulse" />)}</div>
           ) : visible.length === 0 ? (
             <EmptyState icon={Briefcase} title={drives.length ? 'No drives match' : 'No placement drives yet'} description={drives.length ? 'Try a different filter.' : 'Add the first company visiting campus — set eligibility and rounds, then open it to students.'} action={drives.length ? undefined : { label: 'New Drive', onClick: () => setShowEditor(true) }} />
           ) : (
-            <div className="grid md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {visible.map((d) => <DriveCard key={d._id} d={d} onOpen={() => navigate(d._id)} />)}
             </div>
           )}

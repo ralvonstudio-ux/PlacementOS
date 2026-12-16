@@ -18,7 +18,7 @@ export function TpoAttendancePage() {
     <PageContainer>
       <WorkspaceHeader title="Attendance" subtitle="Candidate attendance across the whole institute" />
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="lg:col-span-1 bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
           <SectionTitle subtitle="Today's rate, by status">Today</SectionTitle>
           <AttendanceWidget data={data?.attendance} isLoading={isLoading} />

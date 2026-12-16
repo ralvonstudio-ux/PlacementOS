@@ -2,7 +2,7 @@ import { Suspense, useState, useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { Sidebar } from '@/components/sidebar/Sidebar';
-import { BottomNav } from '@/components/sidebar/BottomNav';
+import { BottomNav, BOTTOM_NAV_ROLES } from '@/components/sidebar/BottomNav';
 import { Topbar } from '@/components/topbar/Topbar';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import { HighPriorityMessageOverlay } from '@/features/notifications/components/HighPriorityMessageOverlay';
@@ -13,10 +13,9 @@ export function AppLayout() {
   const location = useLocation();
   const mainRef = useRef<HTMLElement>(null);
   const { user } = useAuth();
-  // Faculty gets a bottom tab bar on mobile instead of the sidebar drawer —
-  // the sidebar itself stays hidden below `lg` for that role (still there,
-  // unchanged, at desktop widths).
-  const isFacultyMobile = user?.role === 'faculty';
+  // Trainers and students get a bottom tab bar on phones; its "More" tab opens
+  // the same sidebar as a drawer, so the hamburger in the top bar goes away.
+  const hasBottomNav = !!user && BOTTOM_NAV_ROLES.has(user.role);
 
   useEffect(() => {
     setSidebarOpen(false);
@@ -33,27 +32,29 @@ export function AppLayout() {
   const canReceiveMessages = user?.role === 'candidate' || user?.role === 'faculty';
 
   return (
-    <div className={cn('flex h-screen overflow-hidden bg-gray-50')}>
+    // 100dvh, not 100vh: on phones 100vh is taller than the visible area while
+    // the browser's address bar is showing, which pushed the tab bar off-screen.
+    <div className={cn('flex h-screen h-[100dvh] overflow-hidden bg-gray-50')}>
       {canReceiveMessages && <HighPriorityMessageOverlay />}
 
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-20 bg-black/20 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-30 bg-gray-950/30 backdrop-blur-[2px] lg:hidden animate-in fade-in duration-200"
           onClick={() => setSidebarOpen(false)}
           aria-hidden="true"
         />
       )}
 
-      <div className={cn('print:hidden', isFacultyMobile && 'hidden lg:block')}>
+      <div className="print:hidden">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       </div>
 
-      <div className="flex flex-1 flex-col min-h-screen overflow-hidden lg:ml-[260px] print:ml-0">
+      <div className="flex flex-1 flex-col min-w-0 overflow-hidden lg:ml-[260px] print:ml-0">
         <div className="print:hidden">
-          <Topbar onMenuToggle={() => setSidebarOpen((prev) => !prev)} hideMenuButton={isFacultyMobile} />
+          <Topbar onMenuToggle={() => setSidebarOpen((prev) => !prev)} hideMenuButton={hasBottomNav} />
         </div>
 
-        <main ref={mainRef} className={cn('flex-1 overflow-y-auto flex flex-col', isFacultyMobile && 'pb-16 lg:pb-0')}>
+        <main ref={mainRef} className={cn('flex-1 overflow-y-auto overflow-x-hidden overscroll-contain flex flex-col', hasBottomNav && 'pb-tabbar lg:pb-0')}>
           <Suspense
             fallback={
               <div className="flex flex-1 items-center justify-center py-24">
@@ -65,7 +66,7 @@ export function AppLayout() {
           </Suspense>
         </main>
 
-        <BottomNav />
+        <BottomNav onMore={() => setSidebarOpen((v) => !v)} moreOpen={sidebarOpen} />
       </div>
     </div>
   );

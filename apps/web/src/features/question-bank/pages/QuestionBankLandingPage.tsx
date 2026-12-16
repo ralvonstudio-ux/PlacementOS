@@ -87,7 +87,7 @@ export function QuestionBankLandingPage() {
 
       {!activeModule ? (
         loadingBatches || loadingGroups ? (
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {[1, 2, 3, 4].map((i) => <div key={i} className="h-24 bg-gray-100 rounded-2xl animate-pulse" />)}
           </div>
         ) : !selected ? (
@@ -95,7 +95,7 @@ export function QuestionBankLandingPage() {
         ) : groups.length === 0 ? (
           <EmptyState icon={Library} title="No questions yet" description="Once you add training modules, questions will group here." />
         ) : (
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {groups.map((g) => (
               <button
                 key={g.trainingModuleId}

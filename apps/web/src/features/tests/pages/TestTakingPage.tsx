@@ -763,7 +763,7 @@ export function TestTakingPage() {
           </button>
         </header>
 
-        <div className="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_420px] items-start">
+        <div className="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_420px] items-start">
           {/* ── Left: everything about the test ── */}
           <div className="space-y-5 min-w-0">
             <section className="bg-white border border-gray-100 shadow-sm rounded-2xl p-6">
@@ -797,7 +797,7 @@ export function TestTakingPage() {
 
             <section className="bg-white border border-gray-100 shadow-sm rounded-2xl p-6">
               <h2 className="flex items-center gap-2 text-sm font-semibold text-gray-900 mb-3"><ShieldAlert className="w-4 h-4 text-orange-500" /> Proctoring rules</h2>
-              <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
                 {[
                   'Switching tabs or windows is logged',
                   'Copy, paste, right-click and screenshots are blocked and logged',

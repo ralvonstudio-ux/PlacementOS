@@ -208,13 +208,13 @@ export function TpoDriveDetailPage() {
 
       {error && <div className="mb-4 rounded-xl bg-red-50 border border-red-100 px-4 py-3 text-sm text-red-600">{error}</div>}
 
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-5 mb-6">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-5 mb-6">
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
           <div className="flex items-center gap-2 mb-4">
             <Badge cls={DRIVE_STATUS_STYLE[drive.status].cls}>{DRIVE_STATUS_STYLE[drive.status].label}</Badge>
             {drive.status === 'draft' && <span className="text-xs text-gray-400">Students can't see this drive until you open it.</span>}
           </div>
-          <div className="grid sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <InfoItem icon={IndianRupee} label="Package" value={packageLabel(drive)} />
             <InfoItem icon={MapPin} label="Location" value={drive.location || '—'} />
             <InfoItem icon={CalendarClock} label="Apply by" value={formatDateTime(drive.applicationDeadline)} />

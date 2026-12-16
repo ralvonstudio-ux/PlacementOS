@@ -109,9 +109,26 @@
 
   body {
     @apply bg-background text-foreground antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
     font-feature-settings: "rlig" 1, "calt" 1, "kern" 1;
     font-variant-numeric: tabular-nums;
     line-height: 1.6;
+  }
+
+  /* Taps fire immediately (no 300ms double-tap-zoom wait) on buttons and links. */
+  a, button, [role="button"], label, summary {
+    touch-action: manipulation;
+  }
+
+  /* iOS zooms the whole page when a focused field's text is under 16px —
+     keep form fields at 16px on phones; desktop gets the designed size back. */
+  @media (max-width: 639px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
   }
 
   /* Headings use the display face; body copy stays on Inter. */
@@ -521,3 +538,19 @@ button {
 }
 
 
+
+/* ── Mobile utilities ─────────────────────────────────────────────────────── */
+@layer utilities {
+  .pt-safe { padding-top: env(safe-area-inset-top); }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+  /* Space a page leaves at the bottom so its last row clears the tab bar. */
+  .pb-tabbar { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .pressable { transition: transform 150ms cubic-bezier(0.2, 0, 0, 1); }
+  .pressable:active { transform: scale(0.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pressable:active { transform: none; }
+}

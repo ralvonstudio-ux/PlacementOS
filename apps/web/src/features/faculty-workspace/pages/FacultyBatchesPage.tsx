@@ -24,13 +24,13 @@ export function FacultyBatchesPage() {
       <WorkspaceHeader title="My Batches" subtitle="Every batch/track you're scheduled to train, per Training Schedule" />
 
       {isLoading ? (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {[1, 2, 3, 4].map((i) => <div key={i} className="h-32 bg-gray-100 rounded-2xl animate-pulse" />)}
         </div>
       ) : batches.length === 0 ? (
         <EmptyState icon={BookOpen} title="No batches assigned yet" description="Ask your TPO to add you to a Training Schedule entry." />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {batches.map((b) => (
             <div key={`${b.batch}-${b.track}`} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex flex-col">
               <div className="flex items-start justify-between">

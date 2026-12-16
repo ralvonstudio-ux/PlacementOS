@@ -174,7 +174,7 @@ export function CandidateDrivesPage() {
       </div>
 
       {isLoading ? (
-        <div className="grid md:grid-cols-2 gap-4">{[1, 2].map((i) => <div key={i} className="h-48 bg-gray-100 rounded-2xl animate-pulse" />)}</div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">{[1, 2].map((i) => <div key={i} className="h-48 bg-gray-100 rounded-2xl animate-pulse" />)}</div>
       ) : lists[tab].length === 0 ? (
         <EmptyState
           icon={Briefcase}
@@ -182,7 +182,7 @@ export function CandidateDrivesPage() {
           description={tab === 'open' ? "You'll get a notification as soon as a company you're eligible for opens a drive." : undefined}
         />
       ) : (
-        <div className="grid md:grid-cols-2 gap-4 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
           {lists[tab].map((d) => <DriveCard key={d._id} d={d} />)}
         </div>
       )}

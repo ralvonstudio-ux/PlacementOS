@@ -9,6 +9,13 @@ import { getHomePathForRole } from '@/features/auth/utils/roleHome';
 /** Root dashboard for each role — no "back" makes sense from here. */
 const HOME_PATHS = new Set(['/candidate', '/faculty', '/tpo', '/admin']);
 
+/** Pages that are a tab in the phone bottom bar — the bar itself is the way
+ *  back from these, so the back arrow is hidden on phones there. */
+const TAB_ROOT_PATHS = new Set([
+  '/candidate/tests', '/candidate/practice-sheets', '/candidate/placements',
+  '/faculty/batches', '/faculty/attendance', '/messages',
+]);
+
 const WORKSPACE_LABELS: Record<string, string> = {
   '/faculty': 'Trainer Workspace',
   '/tpo': 'TPO Dashboard',
@@ -139,8 +146,8 @@ export const Topbar = ({ onMenuToggle, hideMenuButton }: TopbarProps) => {
   };
 
   return (
-    <header className="sticky top-0 z-10 flex h-[60px] items-center border-b px-4 sm:px-8 bg-white border-[#E8E8E8]">
-      <div className="flex items-center w-full gap-2 sm:gap-4 max-w-7xl mx-auto">
+    <header className="sticky top-0 z-20 pt-safe border-b px-3 sm:px-8 bg-white/[0.85] backdrop-blur-xl backdrop-saturate-150 border-gray-200/70">
+      <div className="flex h-14 sm:h-[60px] items-center w-full gap-1.5 sm:gap-4 max-w-7xl mx-auto">
         {!hideMenuButton && (
           <button
             onClick={onMenuToggle}
@@ -154,7 +161,10 @@ export const Topbar = ({ onMenuToggle, hideMenuButton }: TopbarProps) => {
         {showBack && (
           <button
             onClick={handleBack}
-            className="p-2 -ml-1 rounded-xl transition-colors text-gray-500 hover:bg-violet-50 hover:text-violet-700 active:scale-95"
+            className={cn(
+              hideMenuButton && TAB_ROOT_PATHS.has(location.pathname) && 'max-lg:hidden',
+              'p-2.5 -ml-1 rounded-xl transition-colors text-gray-500 hover:bg-violet-50 hover:text-violet-700 active:scale-95 active:bg-violet-50'
+            )}
             aria-label="Go back"
             title="Back"
           >
@@ -163,7 +173,7 @@ export const Topbar = ({ onMenuToggle, hideMenuButton }: TopbarProps) => {
         )}
 
         <nav aria-label="breadcrumb" className="flex items-center gap-1.5 shrink-0">
-          <span className="text-sm font-semibold text-gray-900 truncate max-w-[40vw] sm:max-w-none">{section}</span>
+          <span className="text-[15px] sm:text-sm font-semibold text-gray-900 truncate max-w-[46vw] sm:max-w-none">{section}</span>
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
