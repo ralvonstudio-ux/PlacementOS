@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { ShieldCheck, Plus, Trash2, Send, Lock, CheckCircle2, XCircle, Sparkles, KeyRound, ChevronDown, ChevronUp, Users, Activity, Camera, MonitorUp } from 'lucide-react';
 import { PageContainer } from '@/components/workspace/PageContainer';
@@ -6,6 +7,7 @@ import { WorkspaceHeader } from '@/components/workspace/WorkspaceHeader';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import { CandidatePicker } from '@/features/messages/components/CandidatePicker';
+import { candidatesApi } from '@/features/candidates/api/candidates.api';
 import {
   useTestList,
   useDeleteTest,
@@ -278,6 +280,14 @@ function AssignForm({ testId, onDone }: { testId: string; onDone: () => void }) 
   const [batch, setBatch] = useState('');
   const [selectedCandidates, setSelectedCandidates] = useState<Set<string>>(new Set());
   const [scheduledAt, setScheduledAt] = useState('');
+  // Batches that have at least one active student — students only see a paper when the batch
+  // matches exactly, so it's picked from this list instead of typed.
+  const { data: batches = [], isLoading: batchesLoading } = useQuery({ queryKey: ['tests', 'assign-batches'], queryFn: candidatesApi.listBatches });
+  const { data: roster = [] } = useQuery({
+    queryKey: ['messages', 'batch-candidates', batch],
+    queryFn: () => candidatesApi.listByBatch(batch),
+    enabled: !!batch,
+  });
   const [error, setError] = useState('');
 
   const canSubmit = targetType === 'batch' ? !!batch.trim() : selectedCandidates.size > 0;
@@ -318,11 +328,24 @@ function AssignForm({ testId, onDone }: { testId: string; onDone: () => void }) 
         </button>
       </div>
 
+      {!batchesLoading && batches.length === 0 ? (
+        <p className="text-xs text-amber-700 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2">
+          No batches with active students yet. Add or import students first (Students → Import), then they'll appear here.
+        </p>
+      ) : (
+        <select
+          value={batch}
+          onChange={(e) => { setBatch(e.target.value); setSelectedCandidates(new Set()); }}
+          className={inputCls}
+        >
+          <option value="">{targetType === 'batch' ? 'Choose a batch…' : 'Choose a batch to pick students from…'}</option>
+          {batches.map((b) => <option key={b} value={b}>{b}</option>)}
+        </select>
+      )}
       {targetType === 'batch' ? (
-        <input value={batch} onChange={(e) => setBatch(e.target.value)} placeholder="Batch (e.g. 2026-CSE)" className={inputCls} />
+        batch && <p className="text-xs text-gray-500">{roster.length} active student{roster.length === 1 ? '' : 's'} in this batch will get the test.</p>
       ) : (
         <div className="space-y-2">
-          <input value={batch} onChange={(e) => setBatch(e.target.value)} placeholder="Batch to pick students from" className={inputCls} />
           {batch.trim() && (
             <div className="bg-white border border-gray-200 rounded-lg p-2">
               <CandidatePicker batch={batch.trim()} selected={selectedCandidates} onChange={setSelectedCandidates} />
