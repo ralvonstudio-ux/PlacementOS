@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
-import { Building2, ShieldCheck, Sparkles, TrendingUp, CalendarCheck2 } from 'lucide-react';
+import { Building2, ShieldCheck, Sparkles, TrendingUp, CalendarCheck2, Briefcase } from 'lucide-react';
 
 /** Shared light inputs/buttons for the sign-in and password-reset forms. */
 export const authInputCls =
-  'w-full h-11 pl-10 pr-4 rounded-xl border border-gray-200 bg-white text-base text-gray-900 placeholder-gray-400 shadow-sm ' +
+  'w-full h-12 sm:h-11 pl-10 pr-4 rounded-xl border border-gray-200 bg-white text-base text-gray-900 placeholder-gray-400 shadow-sm ' +
   'focus:outline-none focus:ring-4 focus:ring-violet-500/10 focus:border-violet-500 transition-all duration-150';
 export const authPrimaryBtnCls =
-  'w-full h-11 rounded-xl bg-violet-600 hover:bg-violet-700 active:bg-violet-800 text-base font-semibold text-white ' +
+  'w-full h-12 sm:h-11 rounded-xl bg-violet-600 hover:bg-violet-700 active:bg-violet-800 text-base font-semibold text-white ' +
   'flex items-center justify-center gap-2 transition-all duration-200 shadow-sm shadow-violet-600/20 ' +
   'disabled:opacity-50 disabled:cursor-not-allowed';
 
@@ -105,7 +105,7 @@ function HeroBento() {
  */
 export function AuthShell({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen w-full bg-gray-50 font-sans text-gray-900 lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+    <div className="min-h-screen w-full bg-white lg:bg-gray-50 font-sans text-gray-900 lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
       {/* ── Hero banner — desktop ─────────────────────────────────────────── */}
       <aside className="relative hidden p-4 lg:block lg:h-screen">
         <div className="relative flex h-full flex-col gap-8 overflow-hidden rounded-[28px] bg-gradient-to-br from-violet-700 via-violet-600 to-violet-900 p-10 xl:p-12">
@@ -134,19 +134,41 @@ export function AuthShell({ children }: { children: ReactNode }) {
       </aside>
 
       {/* ── Form side ─────────────────────────────────────────────────────── */}
-      <main className="flex min-h-screen flex-col lg:min-h-0 lg:h-screen lg:overflow-y-auto">
-        {/* Hero banner — mobile/tablet */}
-        <div className="relative overflow-hidden bg-gradient-to-br from-violet-700 via-violet-600 to-violet-900 px-6 pb-14 pt-8 lg:hidden">
+      <main className="flex min-h-screen min-h-[100dvh] flex-col lg:min-h-0 lg:h-screen lg:overflow-y-auto">
+        {/* Brand header — phones/tablets. The form sheet below rises over its
+            rounded bottom edge, so the two read as one screen. */}
+        <div className="relative overflow-hidden bg-gradient-to-br from-violet-700 via-violet-600 to-violet-900 px-6 pb-16 pt-[calc(env(safe-area-inset-top)+2rem)] sm:px-10 lg:hidden">
+          <div
+            className="pointer-events-none absolute inset-0 opacity-[0.07]"
+            style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '28px 28px' }}
+            aria-hidden="true"
+          />
           <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-pink-400/30 blur-[80px]" aria-hidden="true" />
-          <div className="relative"><Wordmark inverted /></div>
-          <p className="relative mt-6 font-display text-2xl font-bold leading-tight text-white">
-            Every placement step, <span className="text-pink-300">in one place.</span>
-          </p>
+          <div className="relative mx-auto w-full max-w-[440px]">
+            <Wordmark inverted />
+            <p className="mt-7 font-display text-[26px] font-bold leading-[1.15] text-white sm:text-3xl">
+              Every placement step,
+              <br />
+              <span className="text-pink-300">in one place.</span>
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2" aria-hidden="true">
+              {[
+                { icon: CalendarCheck2, label: 'Attendance' },
+                { icon: ShieldCheck, label: 'Tests' },
+                { icon: Briefcase, label: 'Drives' },
+              ].map(({ icon: Icon, label }) => (
+                <span key={label} className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white/85 ring-1 ring-white/15">
+                  <Icon className="h-3.5 w-3.5" /> {label}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <div className="flex flex-1 items-start justify-center px-4 pb-10 lg:items-center lg:px-10 lg:py-10">
-          <div className="-mt-8 w-full max-w-[420px] rounded-3xl border border-gray-200/70 bg-white p-6 shadow-lg shadow-gray-900/5 sm:p-8 lg:mt-0 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
-            {children}
+        <div className="relative z-10 -mt-8 flex flex-1 flex-col rounded-t-[28px] bg-white px-6 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] pt-8 shadow-[0_-12px_32px_-16px_rgba(15,23,42,0.25)] sm:px-10 lg:mt-0 lg:rounded-none lg:bg-gray-50 lg:px-12 lg:py-10 lg:shadow-none">
+          <div className="mx-auto flex w-full max-w-[440px] flex-1 flex-col lg:justify-center">
+            <div className="lg:rounded-3xl lg:border lg:border-gray-200/70 lg:bg-white lg:p-9 lg:shadow-lg lg:shadow-gray-900/5">{children}</div>
+            <p className="mt-auto pt-8 text-center text-xs text-gray-400 lg:mt-8 lg:pt-0">© {new Date().getFullYear()} PlacementOS · Training &amp; Placement Cell</p>
           </div>
         </div>
       </main>

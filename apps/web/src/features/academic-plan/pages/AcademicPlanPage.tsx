@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import {
-  ArrowLeft, Sparkles, Loader2, Plus, Pencil, CheckCircle2, Circle, MinusCircle, RotateCcw, Trash2, Layers, CalendarDays,
+  Sparkles, Loader2, Plus, Pencil, CheckCircle2, Circle, MinusCircle, RotateCcw, Trash2, Layers, CalendarDays,
 } from 'lucide-react';
 import { useMyBatchTracks } from '@/features/training-schedule/hooks/useTrainingSchedule';
 import { ContentSourceInput } from '@/features/content-extraction/components/ContentSourceInput';
@@ -28,7 +27,6 @@ const STATUS_ICON: Record<AcademicPlanSession['status'], JSX.Element> = {
 };
 
 export function AcademicPlanPage() {
-  const navigate = useNavigate();
   const { batchTracks } = useMyBatchTracks();
   const [selected, setSelected] = useState<{ batch: string; track: string } | null>(null);
   useEffect(() => {
@@ -127,9 +125,6 @@ export function AcademicPlanPage() {
   return (
     <div className="min-h-screen bg-[#F5F5F7] p-3 sm:p-6">
       <div className="flex items-center gap-3 mb-4">
-        <button onClick={() => navigate('/faculty')} className="p-2 rounded-lg hover:bg-white border border-transparent hover:border-gray-200 transition-colors shrink-0" aria-label="Back">
-          <ArrowLeft className="w-4 h-4 text-gray-600" />
-        </button>
         <div className="min-w-0">
           <h1 className="text-lg sm:text-xl font-bold text-gray-900 truncate">Training Plan</h1>
           <p className="text-xs text-gray-400">Put in the syllabus — get a week-by-week plan, editable anytime</p>
