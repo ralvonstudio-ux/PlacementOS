@@ -257,7 +257,7 @@ function SectionsTab({ questions }: { questions: TestResultAnalysisQuestion[] })
   const StatusIcon = status.icon;
 
   return (
-    <div className="grid lg:grid-cols-[minmax(0,1fr)_280px] gap-5">
+    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_280px] gap-5">
       <div className="space-y-4 min-w-0">
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
           {sectionNames.map((name) => (
@@ -392,7 +392,7 @@ export function ResultReport({ data, backAction }: { data: TestResultAnalysis; b
         </Card>
 
         <Card className="px-6 py-5">
-          <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-x-6 gap-y-3.5">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-x-6 gap-y-3.5">
             <MetaItem icon={Globe} label="IP Address" value={ip} title={data.ipAddresses.join(', ')} />
             <MetaItem icon={AppWindow} label="Tab Switches" value={data.tabSwitches ? String(data.tabSwitches) : '--'} />
             <MetaItem icon={MonitorSmartphone} label="OS Used" value={data.os ?? '—'} />
@@ -419,7 +419,7 @@ export function ResultReport({ data, backAction }: { data: TestResultAnalysis; b
 
         {tab === 'summary' ? (
           <div className="space-y-5">
-            <div className="grid lg:grid-cols-[auto_minmax(0,1fr)] gap-5">
+            <div className="grid grid-cols-1 lg:grid-cols-[auto_minmax(0,1fr)] gap-5">
               <Card className="p-6 flex items-center gap-6">
                 <ScoreRing score={data.myScore} total={data.totalMarks} />
                 <div>
@@ -441,7 +441,7 @@ export function ResultReport({ data, backAction }: { data: TestResultAnalysis; b
             <Panel title="Section-wise Comparison"><SectionComparison sections={data.sections} /></Panel>
             <Panel title="Question Status"><QuestionStatusTable sections={data.sections} totalRow={data.totalRow} /></Panel>
 
-            <div className="grid sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <Card className="p-5">
                 <p className="flex items-center gap-1.5 text-sm font-semibold text-emerald-700 mb-3"><TrendingUp className="w-4 h-4" /> Top Performing Topics</p>
                 {data.topPerforming.length ? (

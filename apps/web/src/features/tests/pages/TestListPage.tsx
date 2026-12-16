@@ -21,7 +21,7 @@ export function TestListPage() {
       ) : tests.length === 0 ? (
         <EmptyState icon={ShieldCheck} title="No tests assigned yet" description="Published tests for your batch will show up here." />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {tests.map((t) => {
             const notYetOpen = !!t.scheduledAt && new Date(t.scheduledAt) > new Date();
             // A returning candidate resuming an attempt doesn't need the code — only blocks a

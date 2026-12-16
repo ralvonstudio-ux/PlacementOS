@@ -143,9 +143,10 @@ export const Sidebar = ({ isOpen, onClose, overlayOnDesktop }: SidebarProps) => 
   return (
     <aside
       className={cn(
-        'fixed left-0 top-0 z-30 flex h-full w-[260px] flex-col',
-        'bg-white/98 backdrop-blur-xl border-r border-gray-100/80 shadow-[1px_0_0_0_rgba(0,0,0,0.04),4px_0_16px_0_rgba(0,0,0,0.03)]',
-        'transition-transform duration-200 ease-in-out',
+        'fixed left-0 top-0 z-40 lg:z-30 flex h-full w-[min(300px,86vw)] lg:w-[260px] flex-col pt-safe',
+        'bg-white/[0.98] backdrop-blur-xl border-r border-gray-100/80 shadow-[1px_0_0_0_rgba(0,0,0,0.04),4px_0_16px_0_rgba(0,0,0,0.03)]',
+        'transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]',
+        !isOpen && 'max-lg:invisible max-lg:[transition:transform_300ms_cubic-bezier(0.32,0.72,0,1),visibility_0s_300ms]',
         isOpen ? 'translate-x-0' : '-translate-x-full',
         !overlayOnDesktop && 'lg:translate-x-0'
       )}

@@ -61,7 +61,7 @@ export function TpoTrainerFeedbackPage() {
       />
 
       {overview.length > 0 && (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 mb-6">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 mb-6">
           {overview.map((o) => (
             <button
               key={o.facultyId}
@@ -84,7 +84,7 @@ export function TpoTrainerFeedbackPage() {
       {selectedTrainer && (
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 mb-6">
           <p className="text-sm font-semibold text-gray-900 mb-3">{selectedTrainer.facultyName} — breakdown</p>
-          <div className="grid gap-4 sm:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
             {CRITERIA_LABELS.map((c) => (
               <div key={c.key}>
                 <p className="text-xs text-gray-500 mb-1">{c.label}</p>

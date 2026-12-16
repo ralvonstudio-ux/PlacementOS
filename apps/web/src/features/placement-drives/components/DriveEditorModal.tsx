@@ -124,7 +124,7 @@ export function DriveEditorModal({ drive, onClose, onSaved }: { drive?: Placemen
         <div className="px-6 py-5 space-y-6 max-h-[70vh] overflow-y-auto">
           <section>
             <h3 className="text-sm font-semibold text-gray-900 mb-3">Company &amp; role</h3>
-            <div className="grid sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <Field label="Company name *"><input value={companyName} onChange={(e) => setCompanyName(e.target.value)} required className={inputCls} placeholder="e.g. Infosys" /></Field>
               <Field label="Role *"><input value={roleTitle} onChange={(e) => setRoleTitle(e.target.value)} required className={inputCls} placeholder="e.g. Systems Engineer" /></Field>
               <Field label="Job type">
@@ -146,7 +146,7 @@ export function DriveEditorModal({ drive, onClose, onSaved }: { drive?: Placemen
 
           <section>
             <h3 className="text-sm font-semibold text-gray-900 mb-3">Dates</h3>
-            <div className="grid sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <Field label="Application deadline"><input type="datetime-local" value={deadline} onChange={(e) => setDeadline(e.target.value)} className={inputCls} /></Field>
               <Field label="Drive date"><input type="date" value={driveDate} onChange={(e) => setDriveDate(e.target.value)} className={inputCls} /></Field>
             </div>
@@ -155,7 +155,7 @@ export function DriveEditorModal({ drive, onClose, onSaved }: { drive?: Placemen
           <section>
             <h3 className="text-sm font-semibold text-gray-900 mb-1">Eligibility</h3>
             <p className="text-xs text-gray-400 mb-3">Leave a field blank for no restriction. Only eligible students can apply, and they're notified when you open the drive.</p>
-            <div className="grid sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <Field label="Minimum CGPA"><input type="number" step="0.01" min="0" max="10" value={minCgpa} onChange={(e) => setMinCgpa(e.target.value)} className={inputCls} placeholder="e.g. 7" /></Field>
               <Field label="Max active backlogs"><input type="number" min="0" value={maxBacklogs} onChange={(e) => setMaxBacklogs(e.target.value)} className={inputCls} placeholder="e.g. 0" /></Field>
               <Field label="Departments" hint="Comma-separated, e.g. Computer Science, Electronics"><input value={departments} onChange={(e) => setDepartments(e.target.value)} className={inputCls} /></Field>

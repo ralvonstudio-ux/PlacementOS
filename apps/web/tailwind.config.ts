@@ -31,7 +31,13 @@ const config: Config = {
     '../../packages/ui/src/**/*.{ts,tsx}',
   ],
   prefix: '',
+  // Hover styles only apply on devices that can actually hover — stops cards
+  // "sticking" in their lifted hover state after a tap on phones.
+  future: { hoverOnlyWhenSupported: true },
   theme: {
+    // Tailwind's defaults plus `xs` for large phones (most are 390–430px wide).
+    // Listed in full so `xs` is emitted before `sm` and never overrides it.
+    screens: { xs: '400px', sm: '640px', md: '768px', lg: '1024px', xl: '1280px', '2xl': '1536px' },
     container: {
       center: true,
       padding: '2rem',
